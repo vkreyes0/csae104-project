@@ -161,6 +161,17 @@ setTheme(localStorage.getItem("theme") ?? (systemDark ? "dark" : "light"));
 toggle.onclick = () =>
   setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 
+// ---------- Search notices ----------
+const search = document.querySelector("#search");
+
+search.addEventListener("input", () => {
+  const text = search.value.trim().toLowerCase();
+  document.querySelectorAll(".notice").forEach((article) => {
+    const title = article.querySelector("h2").textContent.toLowerCase();
+    article.hidden = !title.includes(text);
+  });
+});
+
 // ---------- Start ----------
 updateNav();
 
