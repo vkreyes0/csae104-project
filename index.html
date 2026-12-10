@@ -1,22 +1,30 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" class="no-js" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CSAE 104 Projects — Ang Puting Buhangin</title>
+    <title>CSAE 104 Projects — Web Programming</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
     <button id="themeToggle" class="theme" type="button">Dark</button>
 
     <header>
       <img src="./Week4/emblem.png" alt="SFNHS Logo" />
-      <div>
-        <p class="eyebrow">CSAE 104 Projects</p>
-        <h1>WEB PROGRAMMING</h1>
-      </div>
-      <nav aria-label="Submissions navigation">
+      <h1>CSAE 104 · Web Programming</h1>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
         <a href="#submissions">Submissions</a>
+        <a href="#overview">Course Overview</a>
         <a href="./Week1/Week1.html">Week 1</a>
         <a href="./Week2/Week2.html">Week 2</a>
         <a href="./Week3/Week3.html">Week 3</a>
@@ -25,60 +33,135 @@
     </header>
 
     <main>
-      <section id="submissions" class="panel">
-        <h2>Submissions</h2>
-        <p class="subtitle">Select a weekly project below to view the submission.</p>
+      <h2 id="submissions">Latest submissions</h2>
 
-        <div class="submissions-grid">
-          <a class="submission-card" href="./Week1/Week1.html">
-            <span class="tag">Week 01</span>
-            <h3>Week 1 Submission</h3>
-            <p>Open the Week 1 web programming activity.</p>
-          </a>
+      <input
+        id="search"
+        placeholder="Search submissions..."
+        aria-label="Search submissions"
+      />
 
-          <a class="submission-card" href="./Week2/Week2.html">
-            <span class="tag">Week 02</span>
-            <h3>Week 2 Submission</h3>
-            <p>Open the Week 2 web programming activity.</p>
-          </a>
+      <div>
+        <article class="notice">
+          <h2><a href="./Week1/Week1.html">Week 1</a></h2>
+          <span class="tag">week 1</span>
+          <p>Foundational web programming submission.</p>
+        </article>
+      </div>
 
-          <a class="submission-card" href="./Week3/Week3.html">
-            <span class="tag">Week 03</span>
-            <h3>Week 3 Submission</h3>
-            <p>Open the Week 3 web programming activity.</p>
-          </a>
+      <div>
+        <article class="notice">
+          <h2><a href="./Week2/Week2.html">Week 2</a></h2>
+          <span class="tag">week 2</span>
+          <p>Second weekly web programming submission.</p>
+        </article>
+      </div>
 
-          <a class="submission-card" href="./Week4/Week4.html">
-            <span class="tag">Week 04</span>
-            <h3>Week 4 Submission</h3>
-            <p>Open the Ang Puting Buhangin campus notice board.</p>
-          </a>
-        </div>
+      <div>
+        <article class="notice">
+          <h2><a href="./Week3/Week3.html">Week 3</a></h2>
+          <span class="tag">week 3</span>
+          <p>Third weekly web programming submission.</p>
+        </article>
+      </div>
+
+      <div>
+        <article class="notice">
+          <h2><a href="./Week4/Week4.html">Week 4 · Ang Puting Buhangin</a></h2>
+          <span class="tag">week 4</span>
+          <p>Campus notice board with search, deadlines, theme toggle, and modals.</p>
+        </article>
+      </div>
+
+      <section id="overview">
+        <h2>Submission directory</h2>
+        <p>
+          Select any week card or navigation link above to open that project
+          submission.
+        </p>
       </section>
     </main>
 
+    <aside>
+      <section id="milestones">
+        <h2>Submissions</h2>
+        <table>
+          <caption>
+            CSAE 104 activities
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col">Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Week 1</td>
+              <td><a href="./Week1/Week1.html">Open</a></td>
+            </tr>
+            <tr>
+              <td>Week 2</td>
+              <td><a href="./Week2/Week2.html">Open</a></td>
+            </tr>
+            <tr>
+              <td>Week 3</td>
+              <td><a href="./Week3/Week3.html">Open</a></td>
+            </tr>
+            <tr>
+              <td>Week 4</td>
+              <td><a href="./Week4/Week4.html">Open</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </aside>
+
     <footer>
-      <p>CSAE 104 · Web Programming Submissions · SFNHS</p>
+      <p>SFNHS All Rights Reserved 2027</p>
     </footer>
 
     <script>
       const root = document.documentElement;
-      const toggle = document.querySelector("#themeToggle");
+      root.classList.replace("no-js", "js");
 
+      // Light / dark theme
+      const toggle = document.querySelector("#themeToggle");
       const setTheme = (name) => {
-        const isDark = name === "dark";
+        const dark = name === "dark";
         root.dataset.theme = name;
-        toggle.textContent = isDark ? "Light" : "Dark";
+        toggle.textContent = dark ? "Light" : "Dark";
         localStorage.setItem("theme", name);
       };
-
-      const savedTheme = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      setTheme(savedTheme ?? (prefersDark ? "dark" : "light"));
-
-      toggle.addEventListener("click", () => {
+      const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(localStorage.getItem("theme") ?? (systemDark ? "dark" : "light"));
+      toggle.onclick = () =>
         setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+
+      // Search cards
+      const search = document.querySelector("#search");
+      search.addEventListener("input", () => {
+        const text = search.value.trim().toLowerCase();
+        document.querySelectorAll(".notice").forEach((article) => {
+          const title = article.querySelector("h2").textContent.toLowerCase();
+          article.hidden = !title.includes(text);
+        });
       });
+
+      // Burger menu (phones)
+      const siteHeader = document.querySelector("header");
+      const menuToggle = document.querySelector(".menu-toggle");
+      const setMenu = (open) => {
+        siteHeader.classList.toggle("nav-open", open);
+        menuToggle.setAttribute("aria-expanded", open);
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      };
+      menuToggle.addEventListener("click", () =>
+        setMenu(!siteHeader.classList.contains("nav-open"))
+      );
+      document
+        .querySelectorAll("#site-nav a")
+        .forEach((link) => link.addEventListener("click", () => setMenu(false)));
     </script>
   </body>
 </html>
