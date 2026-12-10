@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" class="no-js" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,7 +13,10 @@
     <header>
       <img src="emblem.png" alt="SFNHS Logo" />
       <h1>Ang Puting Buhangin</h1>
-      <nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
         <a href="#notices">Notices</a>
         <a href="#deadlines">Deadlines</a>
         <a href="#submit">Post a Notice</a>
@@ -128,6 +131,46 @@
       </div>
       
 
+
+      <section id="submit">
+        <h2>Post a notice</h2>
+        <form id="postForm" action="#" method="post">
+          <p>
+            <label for="title">Title</label><br />
+            <input
+              type="text"
+              id="title"
+              name="title"
+              required
+              maxlength="100"
+            />
+          </p>
+          <p>
+            <label for="category">Category</label><br />
+            <select id="category" name="category">
+              <option value="academic">Academic</option>
+              <option value="event">Event</option>
+              <option value="general">General</option>
+            </select>
+          </p>
+          <p>
+            <label for="date">Date</label><br />
+            <input type="date" id="date" name="date" />
+          </p>
+          <p>
+            <label for="message">Message</label><br />
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </p>
+          <p>
+            <label for="email">Your email</label><br />
+            <input type="email" id="email" name="email" required />
+          </p>
+          <button type="submit">Post notice</button>
+        </form>
+      </section>
+    </main>
+
+    <aside>
       <section id="deadlines">
         <h2>Upcoming deadlines</h2>
         <table>
@@ -184,44 +227,7 @@
           </tbody>
         </table>
       </section>
-
-      <section id="submit">
-        <h2>Post a notice</h2>
-        <form id="postForm" action="#" method="post">
-          <p>
-            <label for="title">Title</label><br />
-            <input
-              type="text"
-              id="title"
-              name="title"
-              required
-              maxlength="100"
-            />
-          </p>
-          <p>
-            <label for="category">Category</label><br />
-            <select id="category" name="category">
-              <option value="academic">Academic</option>
-              <option value="event">Event</option>
-              <option value="general">General</option>
-            </select>
-          </p>
-          <p>
-            <label for="date">Date</label><br />
-            <input type="date" id="date" name="date" />
-          </p>
-          <p>
-            <label for="message">Message</label><br />
-            <textarea id="message" name="message" rows="4" required></textarea>
-          </p>
-          <p>
-            <label for="email">Your email</label><br />
-            <input type="email" id="email" name="email" required />
-          </p>
-          <button type="submit">Post notice</button>
-        </form>
-      </section>
-    </main>
+    </aside>
 
 
     <footer>
