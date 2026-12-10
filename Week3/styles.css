@@ -116,4 +116,260 @@ nav a,
   font-size: 0.95rem;
   transition: background-color 0.15s ease;
 }
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.18);
+  text-decoration: none;
+}
+
+nav a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+#navUser {
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Page layout ---------- */
+body { display: grid; gap: 16px; }
+
+@media (min-width: 960px) {
+  body {
+    grid-template-columns: 1fr 300px;
+    grid-template-areas:
+      "header header"
+      "main   aside"
+      "footer footer";
+  }
+  header { grid-area: header; }
+  main   { grid-area: main; }
+  aside  { grid-area: aside; }
+  footer { grid-area: footer; }
+}
+
+aside {
+  padding: 0 16px;
+}
+
+aside img {
+  max-width: 100%; /* keeps the emblem inside the 300px sidebar */
+  height: auto;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 8px auto 40px;
+  padding: 0 16px;
+}
+
+/* search, tables and forms take the full row; notices share rows */
+main > h2,
+main > #search,
+main > section {
+  grid-column: 1 / -1;
+}
+
+/* when the search hides a notice, don't leave an empty grid cell behind */
+main > div:has(> .notice[hidden]),
+main > div:empty {
+  display: none;
+}
+
+main > section {
+  margin-top: 12px;
+}
+
+main > h2,
+main > section > h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 1.6rem;
+}
+
+/* ---------- Search ---------- */
+#search {
+  padding: 12px 18px 12px 46px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  background-color: var(--field);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237b8d99' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 16px center;
+}
+
+/* ---------- Notice cards ---------- */
+.notice {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.notice h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.tag {
+  justify-self: start;
+  padding: 2px 10px;
+  background: var(--sand);
+  color: var(--sand-ink);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.notice .meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Deadlines table ---------- */
+#deadlines {
+  overflow-x: auto; /* a wide table scrolls inside its section */
+}
+
+table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+caption {
+  caption-side: top;
+  padding: 0 0 8px;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--row-alt);
+}
+
+th {
+  background: var(--brand-soft);
+  font-weight: 700;
+}
+
+/* ---------- Forms ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--field);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(31, 111, 139, 0.3);
+}
+
+textarea {
+  resize: vertical;
+}
+
+#postForm {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+#postForm p {
+  margin: 0;
+}
+
+#postForm br {
+  display: none;
+}
+
+#postForm label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+#postForm button[type="submit"] {
+  justify-self: start;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  padding: 10px 22px;
+  background: var(--brand);
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background: var(--brand-hover);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
 }
