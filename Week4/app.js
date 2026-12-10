@@ -138,7 +138,7 @@ postForm.addEventListener("submit", (e) => {
   const wrapper = document.createElement("div");
   wrapper.append(article);
 
-  document.querySelector("#deadlines").before(wrapper);
+  document.querySelector("#submit").before(wrapper); // deadlines now live in the sidebar
   postForm.reset();
   postForm.elements.email.value = user.email;
   wrapper.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -181,3 +181,23 @@ const splash = document.querySelector("#splash");
 setTimeout(() => {
   splash.classList.add("hidden");
 }, 2000);
+
+// ---------- Burger menu (phones) ----------
+root.classList.replace("no-js", "js");
+const siteHeader = document.querySelector("header");
+const menuToggle = document.querySelector(".menu-toggle");
+
+const setMenu = (open) => {
+  siteHeader.classList.toggle("nav-open", open);
+  menuToggle.setAttribute("aria-expanded", open);
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+};
+
+menuToggle.addEventListener("click", () =>
+  setMenu(!siteHeader.classList.contains("nav-open"))
+);
+
+// close the menu after tapping a link
+document.querySelectorAll("#site-nav a").forEach((link) =>
+  link.addEventListener("click", () => setMenu(false))
+);
