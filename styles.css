@@ -1,18 +1,266 @@
+/* =========================================================
+   CSAE 104 Web Programming Hub
+   Aligned with Week 4 ("Ang Puting Buhangin") theme:
+   deep sea blue header with wave edge, sand tags, sea-mist page.
+   ========================================================= */
+
+:root {
+  --brand: #1f6f8b;
+  --brand-hover: #185a72;
+  --brand-soft: #dcecf0;
+  --surface: #ffffff;
+  --page: #eef3f4;
+  --text: #1b2a35;
+  --muted: #52646f;
+  --border: #d3dfe3;
+  --sand: #efe3c8;
+  --sand-ink: #5a4a1f;
+  --shadow: 0 1px 2px rgba(15, 53, 82, 0.06),
+    0 8px 20px -12px rgba(15, 53, 82, 0.25);
+
+  --head-a: #0f3552;
+  --head-b: #1b5f7e;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'%3E%3Cpath fill='%23eef3f4' d='M0 28V14C100 0 200 0 300 12S500 28 600 14 800 0 900 12 1100 28 1200 14V28Z'/%3E%3C/svg%3E");
+
+  --radius: 10px;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+[data-theme="dark"] {
+  --brand: #277d9a;
+  --brand-hover: #3192b3;
+  --brand-soft: #1d3a4d;
+  --surface: #172a38;
+  --page: #0f1c26;
+  --text: #eef4f7;
+  --muted: #a6b6c2;
+  --border: #2a4152;
+  --sand: #3b3626;
+  --sand-ink: #eadfbf;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+
+  --head-a: #0a2236;
+  --head-b: #14425c;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'%3E%3Cpath fill='%230f1c26' d='M0 28V14C100 0 200 0 300 12S500 28 600 14 800 0 900 12 1100 28 1200 14V28Z'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
-  line-height: 1.5;
-  color: #1f2933;
-  background-color: #f4f7fa;
-  width: 300px;
-  padding: 280px;
-  border: 5px solid black;
-  margin: 16px;
+  line-height: 1.6;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  line-height: 1.2;
+}
+
+/* ---------- Header ---------- */
+header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 24px 6.5rem 56px 24px;
+  color: #ffffff;
+  background: var(--wave) bottom / 100% 28px no-repeat,
+    linear-gradient(135deg, var(--head-a), var(--head-b));
+}
+
+header img {
+  height: 64px;
+  width: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+header nav {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a {
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+nav a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ---------- Theme button ---------- */
+.theme {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  padding: 6px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.theme:hover {
+  background: var(--brand-soft);
+}
+
+.theme:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---------- Main & submissions ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 8px auto 40px;
+  padding: 0 16px;
+}
+
+.panel > h2 {
+  margin: 0 0 6px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.submissions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 20px;
+}
+
+.submission-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.submission-card:hover {
+  transform: translateY(-3px);
+  border-left-color: var(--brand-hover);
+}
+
+.submission-card:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.submission-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.submission-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tag {
+  justify-self: start;
+  padding: 2px 10px;
+  background: var(--sand);
+  color: var(--sand-ink);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 24px 16px;
   text-align: center;
-} 
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
 
-h1 { font-size: 2rem; }
+footer p {
+  margin: 0;
+}
 
-.header{
-  font-size: 30px;
+@media (min-width: 960px) {
+  header {
+    padding: 28px 7rem 56px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
 }
