@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,7 +11,10 @@
     <header>
       <img src="seal.png" alt="SFNHS Logo" />
       <h1>Fabian National High School</h1>
-      <nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
         <a href="#notices">Notices</a>
         <a href="#deadlines">Deadlines</a>
         <a href="#submit">Post a Notice</a>
@@ -114,5 +117,25 @@
     <footer>
       <p>SFNHS All Rights Reserved 2027</p>
     </footer>
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+      const header = document.querySelector("header");
+      const toggle = document.querySelector(".menu-toggle");
+
+      function setMenu(open) {
+        header.classList.toggle("nav-open", open);
+        toggle.setAttribute("aria-expanded", open);
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      toggle.addEventListener("click", () => {
+        setMenu(!header.classList.contains("nav-open"));
+      });
+
+      // close the menu after tapping a link
+      document.querySelectorAll("#site-nav a").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+      });
+    </script>
   </body>
 </html>
