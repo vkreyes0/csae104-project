@@ -140,6 +140,105 @@ nav a:focus-visible {
 }
 
 /* ---------- Page layout ---------- */
+body { display: grid; gap: 16px; }
+
+@media (min-width: 960px) {
+  body {
+    grid-template-columns: 1fr 300px;
+    grid-template-areas:
+      "header header"
+      "main   aside"
+      "footer footer";
+  }
+  header { grid-area: header; }
+  main   { grid-area: main; }
+  aside  { grid-area: aside; }
+  footer { grid-area: footer; }
+
+  aside {
+    margin-top: 8px;
+    padding: 0 16px 0 0;
+  }
+}
+
+/* ---------- Sidebar ---------- */
+aside {
+  min-width: 0;
+  padding: 0 16px;
+}
+
+aside > section > h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 1.6rem;
+}
+
+aside th,
+aside td {
+  padding: 10px 12px;
+}
+
+/* ---------- Burger menu (phones) ---------- */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .menu-toggle {
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    position: absolute;
+    top: 62px; /* sits just under the floating Dark/Light button */
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+  }
+
+  .menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid #ffffff;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* bars turn into an X when open */
+  .nav-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .nav-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* hide links until the burger is tapped (only when JS is running) */
+  .js header nav {
+    display: none;
+  }
+
+  .js header.nav-open nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .nav-open nav a,
+  .nav-open #navUser {
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+}
+
 main {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
